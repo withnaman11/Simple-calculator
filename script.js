@@ -1,3 +1,5 @@
+//Simple Calculator
+
 let number = document.querySelectorAll(".num");
 let inputBox = document.querySelector(".inputBox");
 let operator = document.querySelectorAll(".opr");
@@ -15,26 +17,26 @@ let final = 0;
 let oprSelected = false;
 let temp = 0;
 
+//backspace function
 cut.addEventListener("click", () => {
   inputBox.value = inputBox.value.slice(0, -1);
 
-  if (itsStart == true && oprSelected==false) {
+  if (itsStart == true && oprSelected == false) {
     first_number /= 10;
     first_number = parseInt(first_number);
     console.log(first_number);
   }
   if (itsStart == false) {
-    if ((secondNumber==0||secondNumber == null) && oprSelected == true) {
-     
+    if ((secondNumber == 0 || secondNumber == null) && oprSelected == true) {
       choice = "";
       for (each of operator) {
         each.disabled = false;
       }
       itsStart = true;
-      oprSelected=false
+      oprSelected = false;
       console.log(first_number);
     }
-   
+
     if (oprSelected == true && secondNumber > 0) {
       secondNumber /= 10;
       secondNumber = parseInt(secondNumber);
@@ -43,6 +45,7 @@ cut.addEventListener("click", () => {
   }
 });
 
+// clear function
 clear.addEventListener("click", () => {
   first_number = null;
   secondNumber = null;
@@ -53,6 +56,7 @@ clear.addEventListener("click", () => {
   inputBox.value = "";
 });
 
+//for each numbers 
 number.forEach((num) => {
   num.addEventListener("click", () => {
     if (itsStart == true) {
@@ -71,6 +75,7 @@ number.forEach((num) => {
   });
 });
 
+//to select operator
 operator.forEach((opr) => {
   opr.addEventListener("click", () => {
     oprSelected = true;
@@ -84,6 +89,7 @@ operator.forEach((opr) => {
   });
 });
 
+//to show result
 result.addEventListener("click", () => {
   for (each of operator) {
     each.disabled = false;
@@ -106,7 +112,7 @@ result.addEventListener("click", () => {
   first_number = final;
   secondNumber = null;
   itsStart = true;
-  oprSelected=false
+  oprSelected = false;
   inputBox.value = "";
   inputBox.value = final;
   console.log(inputBox.value);
